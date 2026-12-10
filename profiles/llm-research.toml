@@ -35,6 +35,11 @@ id = "evals"
 label = "Evaluation"
 text = "New benchmarks or evaluation methodology for language models"
 
+[[interests]]
+id = "multimodal"
+label = "Multimodal"
+text = "Methods for models that combine text with images, audio, or video, such as vision-language models"
+
 [[exclude]]
 id = "position_only"
 label = "Position papers"
