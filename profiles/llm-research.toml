@@ -35,6 +35,11 @@ id = "evals"
 label = "Evaluation"
 text = "New benchmarks or evaluation methodology for language models"
 
+[[interests]]
+id = "long_context"
+label = "Long context"
+text = "Methods for extending the context window of language models or for reasoning over very long documents"
+
 [[exclude]]
 id = "position_only"
 label = "Position papers"
