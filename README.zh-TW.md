@@ -2,27 +2,40 @@
 
 # ◎ Paper Radar 論文雷達
 
-**用白話寫下研究興趣，得到有理由、可繼續整理的論文清單。**
+**arXiv 每個工作日約有 1,500 篇新論文。Paper Radar 告訴你該讀哪幾篇，以及為什麼。**
 
 [![GitHub stars](https://img.shields.io/github/stars/Eliot5566/JEV-Paper-Radar?style=social)](https://github.com/Eliot5566/JEV-Paper-Radar/stargazers) [![Latest release](https://img.shields.io/github/v/release/Eliot5566/JEV-Paper-Radar)](https://github.com/Eliot5566/JEV-Paper-Radar/releases) [![CI](https://github.com/Eliot5566/JEV-Paper-Radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Eliot5566/JEV-Paper-Radar/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-用白話寫下你關心的主題，Paper Radar 會讀完 arXiv、bioRxiv、PubMed 或任何 RSS 的每一篇新論文，逐項打分，每天產生一頁值得讀的清單和 RSS。
+直接問你的 coding agent、訂閱免費的每日 feed，或用 GitHub Actions 跑自己的雷達。它讀 arXiv、bioRxiv、PubMed 和任何 RSS，依你用白話寫的每個興趣給每篇論文打分。
+
+</div>
+
+**在 Codex 或 Claude Code 裡直接問**，不需要金鑰：
+
+```sh
+codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp
+# 或：claude plugin marketplace add Eliot5566/JEV-Paper-Radar && claude plugin install paper-radar@paper-radar
+```
+
+接著問「今天 LLM agents 有哪些必讀論文？」或「這五個連結裡，讀書會該報哪兩篇？」（[運作方式](docs/mcp.md)）
+
+<div align="center">
 
 <img src="docs/demo.png" width="720" alt="Paper Radar 每日頁面">
 
 <sub>真實執行結果：Jev 在 5 秒內讀完 50 篇當日 arXiv 新論文，花費 $0.002。沒有金鑰也可以用 <code>paper-radar demo</code> 看到同樣的頁面。</sub>
 
-**[在瀏覽器試用](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh)** · **[在 Codex 或 Claude Code 裡問](docs/mcp.md)** · **[在 Claude 裡使用](docs/claude-install.md#繁體中文)** · **[用 GitHub Actions 每天自動跑](docs/claude-quickstart.zh-TW.md)** · [English](README.md)
+**[每日 feed](https://eliot5566.github.io/JEV-Paper-Radar/public/)** · **[在瀏覽器試用](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh)** · **[跑自己的雷達](docs/claude-quickstart.zh-TW.md)** · [English](README.md)
 
 </div>
 
 | 我想要… | 從這裡開始 | 需要什麼 |
 |---|---|---|
+| 直接問 coding agent 該讀什麼 | [Codex、Claude Code 等的 MCP server 與 plugin](docs/mcp.md) | uv 或 pip；不需金鑰 |
 | 直接訂閱現成的每日雷達 | [七個公開雷達與 RSS](https://eliot5566.github.io/JEV-Paper-Radar/public/) | 什麼都不用 |
-| 安裝前先看成品 | [瀏覽器範例](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh) · [English](https://eliot5566.github.io/JEV-Paper-Radar/try/) · [真實論文實測](https://eliot5566.github.io/JEV-Paper-Radar/try/real/) | 什麼都不用 |
-| 直接問 coding agent 今天該讀什麼 | [Codex、Claude Code 等的 MCP server](docs/mcp.md) · `codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp` | uv 或 pip；不需金鑰 |
+| 每天產生自己的頁面與 RSS | [Claude API 入門教學](docs/claude-quickstart.zh-TW.md) · [English guide](docs/claude-quickstart.md) · [可 Fork 範例](https://github.com/Eliot5566/paper-radar-claude-example) | 一個 fork 加一把 API 金鑰（Claude、Gemini、Jev 或 OpenRouter） |
 | 在 Claude 對話裡排序論文 | [技能 ZIP 0.2.0](https://github.com/Eliot5566/JEV-Paper-Radar/releases/download/claude-skill-v0.2.0/paper-radar-claude-v0.2.0.zip) · [安裝教學](docs/claude-install.md#繁體中文) · [用兩個真實連結試一次](docs/first-run.md#繁體中文) | Claude 方案；不需 pip、CSV 或額外模型 API 金鑰 |
-| 每天產生自己的頁面與 RSS | [Claude API 入門教學](docs/claude-quickstart.zh-TW.md) · [English guide](docs/claude-quickstart.md) · [可 Fork 範例](https://github.com/Eliot5566/paper-radar-claude-example) | 一個 fork 加一把 API 金鑰（Jev、OpenRouter、Claude 或 Gemini） |
+| 安裝前先看成品 | [瀏覽器範例](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh) · [English](https://eliot5566.github.io/JEV-Paper-Radar/try/) · [真實論文實測](https://eliot5566.github.io/JEV-Paper-Radar/try/real/) | 什麼都不用 |
 
 <sub>技能在允許連線或有 Claude 網頁工具時取得公開標題與摘要，仍使用對話額度。Claude 分數是自述的未校準數字，[初步觀察與限制](docs/claude-calibration.md)在此。試用過了嗎？歡迎[回報首次使用經驗](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=first-run.yml)，成功與卡住都歡迎。</sub>
 
@@ -30,7 +43,7 @@
 
 arXiv 每月新投稿已超過 3 萬篇（[2026 年 6 月為 32,040 篇](https://blog.arxiv.org/2026/07/09/arxiv-now-hosts-over-3-million-articles/)），平均每個公告日約 1,500 篇。關鍵字提醒會漏掉用詞不同的論文；embedding 推薦會悄悄丟掉「不像你以前讀過」的東西；每天用聊天型 LLM 讀完全部，又慢又貴。
 
-Paper Radar 的做法：每一篇新論文都交給 TypeSafe 的 System One 模型 [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev)，依照你用白話寫的興趣逐條**判斷**。Jev 不生成文字，而是對每個興趣回傳一個校準過的機率，所以不用解析、也不會產生選項以外的答案。因為夠快、夠便宜，可以真的讀完*全部*，不必先粗篩。
+Paper Radar 的做法：每一篇新論文都依照你用白話寫的興趣逐條**判斷**，每個興趣得到一個機率，而不是一段生成的文字，所以不用解析、也不會產生選項以外的答案。TypeSafe 的 [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) 和 Google 的 Gemini Decision 1 這類判斷模型直接回傳機率；Claude 與 OpenRouter 上的模型也能用，門檻請用你自己的標註檢查。因為夠快、夠便宜，可以真的讀完*全部*，不必先粗篩。
 
 實測（2026-09-23）：讀 50 篇花 5 秒、46,584 input tokens、約 $0.0020，平均每篇 932 tokens。換算讀完整個 arXiv（每工作日約 1,500 篇）約 $0.06／天。每次執行的實際用量都會記在 `data/runs.jsonl`。
 
