@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paper-radar"
-version = "0.2.0"
-description = "Let Jev or Claude read every new paper on arXiv and bioRxiv each day, then show you the few worth reading. Plain-English interests, probabilities, cents per day."
+version = "0.3.0"
+description = "Read every new paper on arXiv, bioRxiv and PubMed each day and show you the few worth reading, with a reason for each. Runs on GitHub Actions or as an MCP server for Codex and Claude Code."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = []
-keywords = ["arxiv", "biorxiv", "papers", "research", "literature", "recommendation", "rss", "jev", "typesafe", "system-one", "claude", "anthropic"]
+keywords = ["arxiv", "biorxiv", "papers", "research", "literature", "recommendation", "rss", "jev", "typesafe", "system-one", "claude", "anthropic", "mcp", "codex", "gemini"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",

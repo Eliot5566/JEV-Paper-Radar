@@ -1,0 +1,17 @@
+{
+  "name": "paper-radar",
+  "description": "Paper Radar: today's must-read papers, recent-paper search and your own radar, inside Claude Code.",
+  "owner": {
+    "name": "Eliot5566",
+    "url": "https://github.com/Eliot5566"
+  },
+  "plugins": [
+    {
+      "name": "paper-radar",
+      "source": "./plugins/paper-radar",
+      "description": "Ask what to read today: public daily radars, arXiv/PubMed search and DOI lookup, with a reason for every pick.",
+      "category": "research",
+      "tags": ["arxiv", "pubmed", "papers", "research", "mcp"]
+    }
+  ]
+}

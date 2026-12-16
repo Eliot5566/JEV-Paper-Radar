@@ -1,4 +1,4 @@
-"""Command line: `paper-radar run | screen | demo | check | label | calibrate | harvest | rebuild | directory`."""
+"""Command line: `paper-radar run | screen | demo | check | label | calibrate | harvest | rebuild | directory | mcp`."""
 
 from __future__ import annotations
 
@@ -313,6 +313,18 @@ def cmd_rebuild(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_mcp(args: argparse.Namespace) -> int:
+    from .mcp_server import serve
+
+    # MCP messages are UTF-8 JSON, one per line, whatever the console's own encoding is.
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    print(f"paper-radar {__version__} MCP server on stdio", file=sys.stderr)
+    return serve()
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="paper-radar", description="Let Jev read every new paper; see only the ones that matter.")
     parser.add_argument("--version", action="version", version=f"paper-radar {__version__}")
@@ -392,6 +404,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("rebuild", help="regenerate the site from data/ without calling Jev")
     p.add_argument("-c", "--config", default="radar.toml")
     p.set_defaults(func=cmd_rebuild)
+
+    p = sub.add_parser("mcp", help="serve Paper Radar's tools to Codex, Claude Code or any MCP client over stdio")
+    p.set_defaults(func=cmd_mcp)
     return parser
 
 
