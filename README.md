@@ -12,7 +12,7 @@ Write what you care about in plain English. Paper Radar reads every new paper fr
 
 <sub>A real run: 50 new arXiv papers judged by Jev in 5 seconds for $0.002. No key? <code>paper-radar demo</code> shows the same page offline.</sub>
 
-**[Try it in your browser](https://eliot5566.github.io/JEV-Paper-Radar/try/)** · **[Use it inside Claude](docs/claude-install.md)** · **[Run it daily on GitHub Actions](#quick-start-5-minutes-no-server)** · [繁體中文](README.zh-TW.md)
+**[Try it in your browser](https://eliot5566.github.io/JEV-Paper-Radar/try/)** · **[Ask it from Codex or Claude Code](docs/mcp.md)** · **[Use it inside Claude](docs/claude-install.md)** · **[Run it daily on GitHub Actions](#quick-start-5-minutes-no-server)** · [繁體中文](README.zh-TW.md)
 
 </div>
 
@@ -20,6 +20,7 @@ Write what you care about in plain English. Paper Radar reads every new paper fr
 |---|---|---|
 | Read a ready-made daily feed | [Seven public radars + RSS](#subscribe-to-one-before-you-set-anything-up) | Nothing |
 | See the output before installing | [Browser examples](https://eliot5566.github.io/JEV-Paper-Radar/try/) · [繁體中文](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh) · [Saved real-paper test](https://eliot5566.github.io/JEV-Paper-Radar/try/real/) | Nothing |
+| Ask my coding agent what to read today | [MCP server for Codex, Claude Code and others](docs/mcp.md) · `codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp` | uv or pip; no key |
 | Rank papers inside a Claude chat | [Skill ZIP 0.2.0](https://github.com/Eliot5566/JEV-Paper-Radar/releases/download/claude-skill-v0.2.0/paper-radar-claude-v0.2.0.zip) · [Install guide](docs/claude-install.md) · [Try two real links](docs/first-run.md) | A Claude plan; no pip, CSV or separate model API key |
 | Get my own daily page and RSS | [Quick start (Jev)](#quick-start-5-minutes-no-server) · [Claude API quickstart](docs/claude-quickstart.md) ([繁體中文](docs/claude-quickstart.zh-TW.md)) · [Fork-ready example](https://github.com/Eliot5566/paper-radar-claude-example) | A fork and one API key (Jev, OpenRouter, Claude or Gemini) |
 | Screen records for a systematic review | [Screening mode](#screening-mode-for-systematic-reviews) · [Benchmark](#measured-against-real-reviewers-decisions) | Your exported records and a labelled pilot sample |

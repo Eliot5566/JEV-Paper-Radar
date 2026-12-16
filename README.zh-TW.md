@@ -12,7 +12,7 @@
 
 <sub>真實執行結果：Jev 在 5 秒內讀完 50 篇當日 arXiv 新論文，花費 $0.002。沒有金鑰也可以用 <code>paper-radar demo</code> 看到同樣的頁面。</sub>
 
-**[在瀏覽器試用](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh)** · **[在 Claude 裡使用](docs/claude-install.md#繁體中文)** · **[用 GitHub Actions 每天自動跑](docs/claude-quickstart.zh-TW.md)** · [English](README.md)
+**[在瀏覽器試用](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh)** · **[在 Codex 或 Claude Code 裡問](docs/mcp.md)** · **[在 Claude 裡使用](docs/claude-install.md#繁體中文)** · **[用 GitHub Actions 每天自動跑](docs/claude-quickstart.zh-TW.md)** · [English](README.md)
 
 </div>
 
@@ -20,6 +20,7 @@
 |---|---|---|
 | 直接訂閱現成的每日雷達 | [七個公開雷達與 RSS](https://eliot5566.github.io/JEV-Paper-Radar/public/) | 什麼都不用 |
 | 安裝前先看成品 | [瀏覽器範例](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh) · [English](https://eliot5566.github.io/JEV-Paper-Radar/try/) · [真實論文實測](https://eliot5566.github.io/JEV-Paper-Radar/try/real/) | 什麼都不用 |
+| 直接問 coding agent 今天該讀什麼 | [Codex、Claude Code 等的 MCP server](docs/mcp.md) · `codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp` | uv 或 pip；不需金鑰 |
 | 在 Claude 對話裡排序論文 | [技能 ZIP 0.2.0](https://github.com/Eliot5566/JEV-Paper-Radar/releases/download/claude-skill-v0.2.0/paper-radar-claude-v0.2.0.zip) · [安裝教學](docs/claude-install.md#繁體中文) · [用兩個真實連結試一次](docs/first-run.md#繁體中文) | Claude 方案；不需 pip、CSV 或額外模型 API 金鑰 |
 | 每天產生自己的頁面與 RSS | [Claude API 入門教學](docs/claude-quickstart.zh-TW.md) · [English guide](docs/claude-quickstart.md) · [可 Fork 範例](https://github.com/Eliot5566/paper-radar-claude-example) | 一個 fork 加一把 API 金鑰（Jev、OpenRouter、Claude 或 Gemini） |
 

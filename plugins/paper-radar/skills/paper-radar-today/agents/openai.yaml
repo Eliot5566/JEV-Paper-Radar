@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Radar"
+  short_description: "What to read today, with a reason for every pick"
+  default_prompt: "What are today's must-read papers on LLM agents?"
