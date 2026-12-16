@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 from datetime import datetime, timezone
 from typing import Any, Callable
 
@@ -68,9 +69,21 @@ def _link_facets(text: str, url: str) -> list[dict[str, Any]]:
 
 
 def post_bluesky(text: str, url: str, env: dict[str, str], poster: Callable[..., Any] = post_json) -> str:
-    service = env.get("BLUESKY_SERVICE", "https://bsky.social").rstrip("/")
-    session = poster(f"{service}/xrpc/com.atproto.server.createSession",
-                     {"identifier": env["BLUESKY_HANDLE"], "password": env["BLUESKY_APP_PASSWORD"]})
+    service = (env.get("BLUESKY_SERVICE") or "https://bsky.social").strip().rstrip("/")
+    # Secrets pasted from a profile page often carry a leading "@" or a trailing space,
+    # and Bluesky answers either with a bare 401.
+    handle = env["BLUESKY_HANDLE"].strip().removeprefix("@")
+    try:
+        session = poster(f"{service}/xrpc/com.atproto.server.createSession",
+                         {"identifier": handle, "password": env["BLUESKY_APP_PASSWORD"].strip()})
+    except urllib.error.HTTPError as error:
+        if error.code in (400, 401):
+            raise RuntimeError(
+                f"Bluesky login refused (HTTP {error.code}) for handle {handle!r}. Check that "
+                "BLUESKY_HANDLE is the full handle (e.g. name.bsky.social) and BLUESKY_APP_PASSWORD "
+                "is an app password (xxxx-xxxx-xxxx-xxxx), not the account password."
+            ) from error
+        raise
     record = {"$type": "app.bsky.feed.post", "text": text,
               "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"), "langs": ["en"]}
     facets = _link_facets(text, url)
@@ -83,9 +96,9 @@ def post_bluesky(text: str, url: str, env: dict[str, str], poster: Callable[...,
 
 
 def post_mastodon(text: str, env: dict[str, str], poster: Callable[..., Any] = post_json) -> str:
-    instance = env["MASTODON_URL"].rstrip("/")
+    instance = env["MASTODON_URL"].strip().rstrip("/")
     created = poster(f"{instance}/api/v1/statuses", {"status": text, "visibility": "public", "language": "en"},
-                     headers={"Authorization": f"Bearer {env['MASTODON_TOKEN']}"})
+                     headers={"Authorization": f"Bearer {env['MASTODON_TOKEN'].strip()}"})
     return str(created.get("url", ""))
 
 
@@ -122,8 +135,8 @@ def post_day(
     day = day or days[-1]
     decisions = store.load_decisions(day)
     networks = {
-        "bluesky": bool(env.get("BLUESKY_HANDLE") and env.get("BLUESKY_APP_PASSWORD")),
-        "mastodon": bool(env.get("MASTODON_URL") and env.get("MASTODON_TOKEN")),
+        "bluesky": bool(env.get("BLUESKY_HANDLE", "").strip() and env.get("BLUESKY_APP_PASSWORD", "").strip()),
+        "mastodon": bool(env.get("MASTODON_URL", "").strip() and env.get("MASTODON_TOKEN", "").strip()),
     }
     done = _already_posted(store, day)
     sent: list[str] = []

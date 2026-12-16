@@ -90,3 +90,21 @@ def test_dry_run_prints_and_sends_nothing(radar):
     assert social.post_day(radar, env=ENV, dry_run=True, poster=poster, log=messages.append) == []
     assert poster.calls == [] and any(m.startswith("--- bluesky") for m in messages)
     assert not (radar.data_path / "posts.jsonl").exists()
+
+
+def test_bluesky_credentials_are_trimmed():
+    poster = Poster()
+    env = {"BLUESKY_HANDLE": " @radar.bsky.social \n", "BLUESKY_APP_PASSWORD": "app-pass\n"}
+    social.post_bluesky("hi", "", env, poster)
+    assert poster.calls[0][1] == {"identifier": "radar.bsky.social", "password": "app-pass"}
+
+
+def test_a_refused_bluesky_login_says_what_to_check():
+    import io
+    import urllib.error
+
+    def refuse(url, payload, headers=None, **_):
+        raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, io.BytesIO(b""))
+
+    with pytest.raises(RuntimeError, match="app password"):
+        social.post_bluesky("hi", "", {"BLUESKY_HANDLE": "x.bsky.social", "BLUESKY_APP_PASSWORD": "p"}, refuse)
