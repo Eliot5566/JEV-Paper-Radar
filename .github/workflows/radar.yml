@@ -104,6 +104,26 @@ jobs:
             echo "::endgroup::"
           done
 
+      # Off until you set the repository variable POST_RADARS (e.g. "agents ai") and the
+      # Bluesky and/or Mastodon secrets. Each radar posts at most once a day per network;
+      # data/public/**/posts.jsonl records what was sent, so a re-run never posts twice.
+      - name: Post today's must-reads
+        if: github.repository == 'Eliot5566/JEV-Paper-Radar' && vars.POST_RADARS != ''
+        continue-on-error: true   # a social post must never block the radar
+        env:
+          POST_RADARS: ${{ vars.POST_RADARS }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_URL: ${{ secrets.MASTODON_URL }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+        run: |
+          for name in $POST_RADARS; do
+            config="radars/$name.toml"
+            [ "$name" = "ai" ] && config="radar.public.toml"
+            [ -f "$config" ] || { echo "!! no radar called $name"; continue; }
+            paper-radar post -c "$config" --base-dir . || echo "!! posting $name failed"
+          done
+
       - name: Build the feed directory
         if: github.repository == 'Eliot5566/JEV-Paper-Radar'
         continue-on-error: true

@@ -16,6 +16,7 @@
   - A refusal (`stop_reason: "refusal"`) is reported as such and not repaired.
 - Benchmark results with thresholds fixed in advance (`results.loto.*.md`, 2026-11-25, `jev-1.13.0`): fitted on the 8 development reviews and applied to the 4 held-out ones, 99.2% recall (95% CI 95.7–99.9%) and 44.0% pooled WSS, against 96.9% and 77.8% when tuned per review. `run.py` now retries PubMed efetch on truncated or 429/5xx responses.
 - Benchmark: `run.py --backend claude|gemini` (and `--batch` for Claude) scores the CLEF TAR records with another model into its own results file, with cost from every request's usage. Dumps gain a `triggered` column. New `loto.py` reports leave-one-topic-out (or dev-to-holdout) thresholds, a Wilson interval for recall, and a reliability table, from dumps only.
+- Daily posts: `paper-radar post` sends a radar's top must-reads to Bluesky and Mastodon, at most once per day per network (`posts.jsonl`). The daily workflow posts the radars listed in the `POST_RADARS` repository variable; it is off until that variable and the secrets are set. See [docs/social-posts.md](docs/social-posts.md).
 
 ## 0.2.0 — 2026-11-13
 
