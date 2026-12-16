@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Start with the [real-paper trial guide](https://github.com/Eliot5566/JEV-Paper-Radar/blob/main/docs/first-run.md).
+        Start with the [real-paper trial guide](https://github.com/Eliot5566/paper-radar/blob/main/docs/first-run.md).
         Successes and failures are both useful. This issue is PUBLIC and voluntary.
         Do not post credentials, private abstracts, unpublished research, personal details, or complete chat logs.
         首次使用成功或卡住都可回報。這是公開表單，請只分享可公開的資料。

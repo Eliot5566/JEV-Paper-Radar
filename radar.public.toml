@@ -74,7 +74,7 @@ code_release = true
 [output]
 site_dir = "site/public/ai"
 data_dir = "data/public"
-site_url = "https://eliot5566.github.io/JEV-Paper-Radar/public/ai/"
+site_url = "https://eliot5566.github.io/paper-radar/public/ai/"
 feed_days = 14
 near_misses = 0
 feedback_repo = ""    # no voting on the public page; votes belong to your own radar

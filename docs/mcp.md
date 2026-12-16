@@ -29,7 +29,7 @@ args = ["--from", "paper-radar", "paper-radar", "mcp"]
 **Claude Code**, as a plugin with the server and a skill that knows when to use it:
 
 ```sh
-claude plugin marketplace add Eliot5566/JEV-Paper-Radar
+claude plugin marketplace add Eliot5566/paper-radar
 claude plugin install paper-radar@paper-radar
 ```
 

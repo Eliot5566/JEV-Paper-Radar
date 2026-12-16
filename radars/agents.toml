@@ -49,7 +49,7 @@ code_release = true
 [output]
 site_dir = "site/public/agents"
 data_dir = "data/public/agents"
-site_url = "https://eliot5566.github.io/JEV-Paper-Radar/public/agents/"
+site_url = "https://eliot5566.github.io/paper-radar/public/agents/"
 feed_days = 14
 near_misses = 0
 tagline = "Tool-using and web-browsing LLM agents, from every new cs.AI, cs.CL, cs.LG and cs.MA submission."

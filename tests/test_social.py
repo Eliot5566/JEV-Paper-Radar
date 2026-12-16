@@ -31,7 +31,7 @@ class Poster:
 def radar(tmp_path):
     assert main(["demo", "--out", str(tmp_path), "--date", "2026-12-15"]) == 0
     config = load_config(tmp_path / "radar.demo.toml")
-    config.output.site_url = "https://eliot5566.github.io/JEV-Paper-Radar/public/agents/"
+    config.output.site_url = "https://eliot5566.github.io/paper-radar/public/agents/"
     return config
 
 

@@ -41,8 +41,8 @@ makes billed API calls. The regular CLI writes provider-returned input/output/
 cache usage, repairs and failed attempts to data/usage.jsonl. Missing usage or
 required rates mean cost unknown. Optional TL;DR calls are outside that audit.
 
-Full guide: https://github.com/Eliot5566/JEV-Paper-Radar/blob/main/docs/claude-quickstart.md
-Accounting: https://github.com/Eliot5566/JEV-Paper-Radar/blob/main/docs/usage-and-cost.md
+Full guide: https://github.com/Eliot5566/paper-radar/blob/main/docs/claude-quickstart.md
+Accounting: https://github.com/Eliot5566/paper-radar/blob/main/docs/usage-and-cost.md
 Complete scheduled Pages workflow: https://github.com/Eliot5566/paper-radar-claude-example
 
 Weekday scheduling is 06:00 UTC; GitHub may delay jobs. A composite action alone

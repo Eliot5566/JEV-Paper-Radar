@@ -49,7 +49,7 @@ code_release = true
 [output]
 site_dir = "site/public/efficiency"
 data_dir = "data/public/efficiency"
-site_url = "https://eliot5566.github.io/JEV-Paper-Radar/public/efficiency/"
+site_url = "https://eliot5566.github.io/paper-radar/public/efficiency/"
 feed_days = 14
 near_misses = 0
 tagline = "Making inference faster, smaller or cheaper — across cs.LG, cs.DC and cs.AR."

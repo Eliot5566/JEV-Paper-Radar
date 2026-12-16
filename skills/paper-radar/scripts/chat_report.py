@@ -142,7 +142,7 @@ def render(data, out):
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = report["title"]
-    ET.SubElement(channel, "link").text = "https://github.com/Eliot5566/JEV-Paper-Radar"
+    ET.SubElement(channel, "link").text = "https://github.com/Eliot5566/paper-radar"
     ET.SubElement(channel, "description").text = notice + " Interest: " + report["interest"]
     for row in report["papers"]:
         if row["band"] == "skip":

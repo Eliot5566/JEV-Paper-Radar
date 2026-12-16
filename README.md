@@ -4,7 +4,7 @@
 
 **About 1,500 new papers reach arXiv every weekday. Paper Radar tells you which few to read, and why.**
 
-[![GitHub stars](https://img.shields.io/github/stars/Eliot5566/JEV-Paper-Radar?style=social)](https://github.com/Eliot5566/JEV-Paper-Radar/stargazers) [![Latest release](https://img.shields.io/github/v/release/Eliot5566/JEV-Paper-Radar)](https://github.com/Eliot5566/JEV-Paper-Radar/releases) [![CI](https://github.com/Eliot5566/JEV-Paper-Radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Eliot5566/JEV-Paper-Radar/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Eliot5566/paper-radar?style=social)](https://github.com/Eliot5566/paper-radar/stargazers) [![Latest release](https://img.shields.io/github/v/release/Eliot5566/paper-radar)](https://github.com/Eliot5566/paper-radar/releases) [![CI](https://github.com/Eliot5566/paper-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Eliot5566/paper-radar/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Ask your coding agent, subscribe to a free daily feed, or run your own radar on GitHub Actions. It reads arXiv, bioRxiv, PubMed and any RSS feed, and gives every pick a score per interest you wrote in plain English.
 
@@ -14,7 +14,7 @@ Ask your coding agent, subscribe to a free daily feed, or run your own radar on 
 
 ```sh
 codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp
-# or: claude plugin marketplace add Eliot5566/JEV-Paper-Radar && claude plugin install paper-radar@paper-radar
+# or: claude plugin marketplace add Eliot5566/paper-radar && claude plugin install paper-radar@paper-radar
 ```
 
 Then ask *"What are today's must-read papers on LLM agents?"* or *"Which of these five links should my reading group present?"* ([how it works](docs/mcp.md))
@@ -25,20 +25,22 @@ Then ask *"What are today's must-read papers on LLM agents?"* or *"Which of thes
 
 <sub>A real daily page: 50 new arXiv papers judged by Jev in 5 seconds for $0.002. No key? <code>paper-radar demo</code> shows the same page offline.</sub>
 
-**[Daily feeds](https://eliot5566.github.io/JEV-Paper-Radar/public/)** · **[Try it in your browser](https://eliot5566.github.io/JEV-Paper-Radar/try/)** · **[Run your own radar](#quick-start-5-minutes-no-server)** · [繁體中文](README.zh-TW.md)
+**[Daily feeds](https://eliot5566.github.io/paper-radar/public/)** · **[Try it in your browser](https://eliot5566.github.io/paper-radar/try/)** · **[Run your own radar](#quick-start-5-minutes-no-server)** · [繁體中文](README.zh-TW.md)
 
 </div>
+
+> **Moved:** this project was `JEV-Paper-Radar`. Old RSS feed links stopped working on the rename; the feeds are now at [eliot5566.github.io/paper-radar/public/](https://eliot5566.github.io/paper-radar/public/).
 
 | I want to… | Start here | What it needs |
 |---|---|---|
 | Ask my coding agent what to read | [MCP server and plugin for Codex, Claude Code and others](docs/mcp.md) | uv or pip; no key |
 | Read a ready-made daily feed | [Seven public radars + RSS](#subscribe-to-one-before-you-set-anything-up) | Nothing |
 | Get my own daily page and RSS | [Quick start](#quick-start-5-minutes-no-server) · [Claude API quickstart](docs/claude-quickstart.md) ([繁體中文](docs/claude-quickstart.zh-TW.md)) · [Fork-ready example](https://github.com/Eliot5566/paper-radar-claude-example) | A fork and one API key (Claude, Gemini, Jev or OpenRouter) |
-| Rank papers inside a Claude chat | [Skill ZIP 0.2.0](https://github.com/Eliot5566/JEV-Paper-Radar/releases/download/claude-skill-v0.2.0/paper-radar-claude-v0.2.0.zip) · [Install guide](docs/claude-install.md) · [Try two real links](docs/first-run.md) | A Claude plan; no pip, CSV or separate model API key |
+| Rank papers inside a Claude chat | [Skill ZIP 0.2.0](https://github.com/Eliot5566/paper-radar/releases/download/claude-skill-v0.2.0/paper-radar-claude-v0.2.0.zip) · [Install guide](docs/claude-install.md) · [Try two real links](docs/first-run.md) | A Claude plan; no pip, CSV or separate model API key |
 | Screen records for a systematic review | [Screening mode](#screening-mode-for-systematic-reviews) · [Benchmark](#measured-against-real-reviewers-decisions) | Your exported records and a labelled pilot sample |
-| See the output before installing | [Browser examples](https://eliot5566.github.io/JEV-Paper-Radar/try/) · [繁體中文](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh) · [Saved real-paper test](https://eliot5566.github.io/JEV-Paper-Radar/try/real/) | Nothing |
+| See the output before installing | [Browser examples](https://eliot5566.github.io/paper-radar/try/) · [繁體中文](https://eliot5566.github.io/paper-radar/try/?lang=zh) · [Saved real-paper test](https://eliot5566.github.io/paper-radar/try/real/) | Nothing |
 
-<sub>The Claude skill retrieves public titles and abstracts when network access or Claude's web tools allow it, and normal plan usage applies. Claude scores are self-reported; see the [first-look limitations](docs/claude-calibration.md). Tried it? [Share first-run feedback](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=first-run.yml): successes and blockers are both welcome.</sub>
+<sub>The Claude skill retrieves public titles and abstracts when network access or Claude's web tools allow it, and normal plan usage applies. Claude scores are self-reported; see the [first-look limitations](docs/claude-calibration.md). Tried it? [Share first-run feedback](https://github.com/Eliot5566/paper-radar/issues/new?template=first-run.yml): successes and blockers are both welcome.</sub>
 
 ---
 
@@ -64,17 +66,17 @@ Judgement instead of prose is what makes the arithmetic work. There is nothing t
 
 Seven radars run here every weekday. Take the RSS link for your field — nothing to install, no key, no account:
 
-**https://eliot5566.github.io/JEV-Paper-Radar/public/**
+**https://eliot5566.github.io/paper-radar/public/**
 
 | Feed | What it reads |
 |---|---|
-| [AI](https://eliot5566.github.io/JEV-Paper-Radar/public/ai/) | cs.AI, cs.CL, cs.LG — the broad one |
-| [Agents](https://eliot5566.github.io/JEV-Paper-Radar/public/agents/) | tool-using and web-browsing LLM agents |
-| [Efficiency](https://eliot5566.github.io/JEV-Paper-Radar/public/efficiency/) | faster, smaller, cheaper inference |
-| [Robot learning](https://eliot5566.github.io/JEV-Paper-Radar/public/robotics/) | cs.RO |
-| [Neuroscience](https://eliot5566.github.io/JEV-Paper-Radar/public/neuro/) | bioRxiv neuroscience + q-bio.NC |
-| [Clinical AI](https://eliot5566.github.io/JEV-Paper-Radar/public/clinical/) | PubMed — models evaluated on patients |
-| [Signal](https://eliot5566.github.io/JEV-Paper-Radar/public/signal/) | tech news, Reddit and Bluesky — with the retellings removed |
+| [AI](https://eliot5566.github.io/paper-radar/public/ai/) | cs.AI, cs.CL, cs.LG — the broad one |
+| [Agents](https://eliot5566.github.io/paper-radar/public/agents/) | tool-using and web-browsing LLM agents |
+| [Efficiency](https://eliot5566.github.io/paper-radar/public/efficiency/) | faster, smaller, cheaper inference |
+| [Robot learning](https://eliot5566.github.io/paper-radar/public/robotics/) | cs.RO |
+| [Neuroscience](https://eliot5566.github.io/paper-radar/public/neuro/) | bioRxiv neuroscience + q-bio.NC |
+| [Clinical AI](https://eliot5566.github.io/paper-radar/public/clinical/) | PubMed — models evaluated on patients |
+| [Signal](https://eliot5566.github.io/paper-radar/public/signal/) | tech news, Reddit and Bluesky — with the retellings removed |
 
 Each is an ordinary config file in [`radars/`](radars). Fork the repo and yours will be narrower, and much more useful.
 
@@ -223,7 +225,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Eliot5566/JEV-Paper-Radar@v0.2.0
+      - uses: Eliot5566/paper-radar@v0.2.0
         with:
           config: radar.toml
           typesafe-api-key: ${{ secrets.TYPESAFE_API_KEY }}
@@ -238,7 +240,7 @@ Pin to a release tag — `@v0.1.2` is the first tag that contains `action.yml` (
 
 For use inside a Claude conversation, [upload the complete skill ZIP](docs/claude-install.md). It bundles the CLI and fictional demo, plus an exporter for scores made in the current chat. No separate API key is needed for these modes; chat usage and cost are unavailable to the exporter. In a Claude web conversation with Opus 5.5, the uploaded skill completed the 44-paper demo and a three-paper fictional chat-report export. Other clients and live API connectivity are not covered by that check.
 
-For daily feed automation, use the [API guide](docs/claude-quickstart.md): a 20-paper starter profile, private API setup, request-usage inspection and checks against your own labels. API judging is separately billed. [Setup help](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=setup-help.yml) and [experience reports](https://github.com/Eliot5566/JEV-Paper-Radar/discussions) are welcome.
+For daily feed automation, use the [API guide](docs/claude-quickstart.md): a 20-paper starter profile, private API setup, request-usage inspection and checks against your own labels. API judging is separately billed. [Setup help](https://github.com/Eliot5566/paper-radar/issues/new?template=setup-help.yml) and [experience reports](https://github.com/Eliot5566/paper-radar/discussions) are welcome.
 
 ## Try it in 10 seconds
 

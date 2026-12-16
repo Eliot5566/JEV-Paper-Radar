@@ -1,6 +1,6 @@
 # Try Paper Radar with real papers
 
-[繁體中文](#繁體中文) · [Install or update the skill](claude-install.md) · [Saved real-paper result](https://eliot5566.github.io/JEV-Paper-Radar/try/real/)
+[繁體中文](#繁體中文) · [Install or update the skill](claude-install.md) · [Saved real-paper result](https://eliot5566.github.io/paper-radar/try/real/)
 
 You do not need a CSV, a separate model API key or a Python installation on your
 own computer for the Claude upload workflow. You do need the enabled skill,
@@ -9,7 +9,7 @@ Claude web tools for public retrieval. Normal Claude plan usage applies.
 
 ## 1. Start with two known links
 
-Install [skill 0.2.0](https://github.com/Eliot5566/JEV-Paper-Radar/releases/tag/claude-skill-v0.2.0).
+Install [skill 0.2.0](https://github.com/Eliot5566/paper-radar/releases/tag/claude-skill-v0.2.0).
 For an existing installation, use paper-radar → more options → Replace, upload
 the new ZIP, keep it enabled and start a new conversation. Do not use the
 repository's Source code ZIP.
@@ -57,7 +57,7 @@ fictional offline demo; do not change security/network settings just to finish.
 
 ## 3. Tell us what happened
 
-[Share a first-run experience](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=first-run.yml)
+[Share a first-run experience](https://github.com/Eliot5566/paper-radar/issues/new?template=first-run.yml)
 whether it worked or failed. Include the version, environment, route and one
 concrete observation. Posting is optional and public. Keep private paper text,
 credentials, personal details and full chat logs out.
@@ -66,7 +66,7 @@ For ranking feedback, inspect selected and unselected papers. A public ID plus
 your own relevance judgement and reason is useful. A few examples do not establish
 precision/recall; model-made scores are not independent human labels.
 
-If you only need troubleshooting, use [setup help](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=setup-help.yml).
+If you only need troubleshooting, use [setup help](https://github.com/Eliot5566/paper-radar/issues/new?template=setup-help.yml).
 An exported RSS file needs a stable public URL before it becomes a subscription;
 the skill does not start daily schedules, host files or preserve them forever.
 
@@ -82,7 +82,7 @@ the skill does not start daily schedules, host files or preserve them forever.
 > 不更改網路權限。
 
 3. 核對兩篇標題、ID、理由與檔案，再試自己的興趣：「找最近 30 天最多 5 篇……」。
-4. 成功或卡住都可填[首次使用回饋](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=first-run.yml)。
+4. 成功或卡住都可填[首次使用回饋](https://github.com/Eliot5566/paper-radar/issues/new?template=first-run.yml)。
    只分享版本、環境、方式與可公開的具體經驗，不貼私人摘要、金鑰或完整對話。
 
 公開快照是已完成的功能測試，不是即時搜尋、準確率或其他使用者採用的證據。

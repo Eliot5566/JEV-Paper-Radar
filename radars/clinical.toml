@@ -57,7 +57,7 @@ code_release = false
 [output]
 site_dir = "site/public/clinical"
 data_dir = "data/public/clinical"
-site_url = "https://eliot5566.github.io/JEV-Paper-Radar/public/clinical/"
+site_url = "https://eliot5566.github.io/paper-radar/public/clinical/"
 feed_days = 14
 near_misses = 0
 tagline = "Machine learning evaluated on patients, from new PubMed records — not preprints."

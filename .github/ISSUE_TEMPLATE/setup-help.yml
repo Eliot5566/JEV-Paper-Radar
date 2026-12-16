@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Start with [Claude skill installation](https://github.com/Eliot5566/JEV-Paper-Radar/blob/main/docs/claude-install.md) or the [real-paper first-run guide](https://github.com/Eliot5566/JEV-Paper-Radar/blob/main/docs/first-run.md).
+        Start with [Claude skill installation](https://github.com/Eliot5566/paper-radar/blob/main/docs/claude-install.md) or the [real-paper first-run guide](https://github.com/Eliot5566/paper-radar/blob/main/docs/first-run.md).
         This is a public issue. Do not include keys, full environment variables, private paper text or unpublished research.
   - type: input
     id: version

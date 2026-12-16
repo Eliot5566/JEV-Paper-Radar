@@ -8,7 +8,7 @@ This is a maintainer plan, not a list of completed user trials or scheduled jobs
   and HTML/CSV/JSON/RSS export, with a documented network/web-tool fallback.
 - Saved functionality checks used two real links and a separate three-paper
   interest search. They are not independent accuracy tests.
-- [PR #27](https://github.com/Eliot5566/JEV-Paper-Radar/pull/27), contributed by
+- [PR #27](https://github.com/Eliot5566/paper-radar/pull/27), contributed by
   erSpell and merged by Eliot5566, completed the leaderboard-only profile issue.
 
 ## Next small trial round
@@ -31,11 +31,11 @@ on the same examples.
 
 ## Existing reliability and security reports to investigate
 
-- [Issue #2](https://github.com/Eliot5566/JEV-Paper-Radar/issues/2): distinguish a
+- [Issue #2](https://github.com/Eliot5566/paper-radar/issues/2): distinguish a
   genuinely quiet day from a persistently empty or stale arXiv feed. Reproduce
   valid emptiness, schema changes and stale records first; add an explicit,
   configurable alert without treating every quiet day as an error. Still open.
-- [Issue #1](https://github.com/Eliot5566/JEV-Paper-Radar/issues/1): a general
+- [Issue #1](https://github.com/Eliot5566/paper-radar/issues/1): a general
   notice about untrusted text influencing Jev judgements. The notice explicitly
   does not prove exploitation of this repository. Treat it as a threat-model and
   evidence-gathering task; do not declare it fixed or validated without evidence.

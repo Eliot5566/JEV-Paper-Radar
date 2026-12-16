@@ -34,7 +34,7 @@ from urllib.parse import urlsplit
 from . import __version__
 
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
-DEFAULT_PUBLIC_BASE = "https://eliot5566.github.io/JEV-Paper-Radar/public"
+DEFAULT_PUBLIC_BASE = "https://eliot5566.github.io/paper-radar/public"
 
 # The public radars published from this repository (see radars/ and radar.public.toml).
 RADARS: dict[str, dict[str, str]] = {

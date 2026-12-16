@@ -118,9 +118,9 @@ def test_feedback_repo_falls_back_to_github_repository(tmp_path, monkeypatch):
     from paper_radar.config import parse_config
 
     config = parse_config({"sources": [{"type": "arxiv"}], "interests": [{"id": "a", "text": "x"}]}, base_dir=tmp_path)
-    monkeypatch.setenv("GITHUB_REPOSITORY", "Eliot5566/JEV-Paper-Radar")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "Eliot5566/paper-radar")
     _apply_env_defaults(config)
-    assert config.output.feedback_repo == "Eliot5566/JEV-Paper-Radar"
+    assert config.output.feedback_repo == "Eliot5566/paper-radar"
 
     explicit = parse_config(
         {"sources": [{"type": "arxiv"}], "interests": [{"id": "a", "text": "x"}], "output": {"feedback_repo": "me/mine"}},

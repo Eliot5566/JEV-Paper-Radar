@@ -188,7 +188,7 @@ def test_vote_links_appear_only_when_configured(tmp_path):
 
     from .conftest import make_config
 
-    config = make_config(tmp_path, output={"feedback_repo": "Eliot5566/JEV-Paper-Radar"})
+    config = make_config(tmp_path, output={"feedback_repo": "Eliot5566/paper-radar"})
     run(config, MockBackend(), today=DAY, notify=False, log=quiet)
     page = (config.site_path / "index.html").read_text(encoding="utf-8")
     assert "issues/new?title=" in page and "👍" in page and "👎" in page

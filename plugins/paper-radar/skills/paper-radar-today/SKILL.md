@@ -40,4 +40,4 @@ Public radars: `ai` (cs.AI, cs.CL, cs.LG), `agents`, `efficiency`, `robotics`,
 If the tools are not available, tell the user to install the server:
 `codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp` (Codex) or
 `claude mcp add paper-radar -- uvx --from paper-radar paper-radar mcp` (Claude Code),
-or see https://github.com/Eliot5566/JEV-Paper-Radar/blob/main/docs/mcp.md.
+or see https://github.com/Eliot5566/paper-radar/blob/main/docs/mcp.md.

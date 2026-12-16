@@ -14,7 +14,7 @@ Paper Radar 將標題、摘要送給判斷模型，再由 Python 排序；它只
 | 想做的事 | 從這裡開始 | 需要什麼 |
 |---|---|---|
 | 看看輸出長什麼樣 | 下方離線示範 | Python；不需金鑰 |
-| 直接閱讀現成內容 | [公開雷達](https://eliot5566.github.io/JEV-Paper-Radar/public/) | 瀏覽器或 RSS 閱讀器；這些內容使用 Jev |
+| 直接閱讀現成內容 | [公開雷達](https://eliot5566.github.io/paper-radar/public/) | 瀏覽器或 RSS 閱讀器；這些內容使用 Jev |
 | 用 Claude 跑自己的興趣 | 下方小量試跑 | Anthropic API 帳號與另外計費的使用量 |
 | 每天自動發布 | [Claude 範例專案](https://github.com/Eliot5566/paper-radar-claude-example) | GitHub、API secret、Pages |
 | 請 Claude Code 協助設定 | 下方選用技能 | Claude Code；真實判斷仍需 API 金鑰 |
@@ -118,7 +118,7 @@ Copy-Item -Recurse skills/paper-radar .claude/skills/paper-radar
 第一次手動執行在 limit 填 `20`。範例排程為工作日 UTC 06:00（台灣 14:00）；
 GitHub 排程可能延遲，資料來源也有各自更新時間。
 
-[回報設定問題](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=setup-help.yml)
-或在[討論區分享使用經驗](https://github.com/Eliot5566/JEV-Paper-Radar/discussions)。
+[回報設定問題](https://github.com/Eliot5566/paper-radar/issues/new?template=setup-help.yml)
+或在[討論區分享使用經驗](https://github.com/Eliot5566/paper-radar/discussions)。
 可提供領域、版本、backend／model、首次執行結果與遮蔽敏感資訊後的錯誤。
 僅分享可公開的少量設定，不要附上 API 金鑰、整份環境變數、私人摘要或未公開研究。
