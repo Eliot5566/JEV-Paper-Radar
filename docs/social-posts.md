@@ -12,6 +12,7 @@ paper-radar post -c radars/agents.toml --base-dir . --dry-run   # print, send no
 
 1. Create the accounts you want to post from. For Bluesky, make an **app password**
    (*Settings → Privacy and security → App passwords*), never your login password.
+   The handle is the full one without `@`, such as `name.bsky.social`.
    For Mastodon, create an application under *Preferences → Development* with the
    `write:statuses` scope and copy its access token.
 2. Add repository secrets (*Settings → Secrets and variables → Actions → Secrets*):
