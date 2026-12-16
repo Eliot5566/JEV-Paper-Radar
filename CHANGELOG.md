@@ -19,6 +19,8 @@
 - Benchmark: `run.py --backend claude|gemini` (and `--batch` for Claude) scores the CLEF TAR records with another model into its own results file, with cost from every request's usage. Dumps gain a `triggered` column. New `loto.py` reports leave-one-topic-out (or dev-to-holdout) thresholds, a Wilson interval for recall, and a reliability table, from dumps only.
 - Daily posts: `paper-radar post` sends a radar's top must-reads to Bluesky and Mastodon, at most once per day per network (`posts.jsonl`). The daily workflow posts the radars listed in the `POST_RADARS` repository variable; it is off until that variable and the secrets are set. See [docs/social-posts.md](docs/social-posts.md).
 
+- Screening leaderboard: `showcase/leaderboard/` (published at `/try/leaderboard/`) ranks Jev, Claude, Gemini and their averages on the CLEF TAR reviews, built from `results.stopping.md` by `scripts/build_leaderboard.py`; a test fails when the page is stale.
+
 ## 0.2.0 — 2026-11-13
 
 - Reject out-of-range, non-finite and boolean numeric answers before ranking or screening.
