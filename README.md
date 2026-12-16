@@ -83,6 +83,7 @@ Each is an ordinary config file in [`radars/`](radars). Fork the repo and yours 
 - **A web page** on GitHub Pages: must-read and maybe lists, near misses, and what your exclusions filtered out
 - **An RSS feed** (`feed.xml`) for any reader, including Zotero (*File → New Feed*), so picks land next to your library
 - **Optional digests** on Slack, Discord, Telegram or email
+- **Optional public posts** of the day's must-reads on Bluesky or Mastodon ([`paper-radar post`](docs/social-posts.md))
 - **Optional one-sentence TL;DRs** in your language, written by any LLM for the top 10 papers only
 - **An audit trail**: every decision, probability and model version is committed to `data/`
 

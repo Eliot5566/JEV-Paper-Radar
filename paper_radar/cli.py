@@ -1,4 +1,4 @@
-"""Command line: `paper-radar run | screen | demo | check | label | calibrate | harvest | rebuild | directory | mcp`."""
+"""Command line: `paper-radar run | screen | demo | check | label | calibrate | harvest | rebuild | directory | mcp | post`."""
 
 from __future__ import annotations
 
@@ -325,6 +325,14 @@ def cmd_mcp(args: argparse.Namespace) -> int:
     return serve()
 
 
+def cmd_post(args: argparse.Namespace) -> int:
+    from .social import post_day
+
+    config = _load(args.config, args.base_dir)
+    post_day(config, args.date, dry_run=args.dry_run)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="paper-radar", description="Let Jev read every new paper; see only the ones that matter.")
     parser.add_argument("--version", action="version", version=f"paper-radar {__version__}")
@@ -407,6 +415,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("mcp", help="serve Paper Radar's tools to Codex, Claude Code or any MCP client over stdio")
     p.set_defaults(func=cmd_mcp)
+
+    p = sub.add_parser("post", help="post the day's must-reads to Bluesky and Mastodon (needs their env vars)")
+    p.add_argument("-c", "--config", default="radar.toml")
+    p.add_argument("--date", help="YYYY-MM-DD (default: the latest run)")
+    p.add_argument("--base-dir", help="resolve data_dir against this directory instead of the config's own")
+    p.add_argument("--dry-run", action="store_true", help="print the posts instead of sending them")
+    p.set_defaults(func=cmd_post)
     return parser
 
 
