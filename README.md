@@ -423,6 +423,8 @@ It fits the threshold to your recall target and reports **WSS** — work saved o
 
 Twelve Cochrane reviews from the [CLEF eHealth Technology Assisted Reviews 2019](https://github.com/CLEF-TAR/tar) track, whose relevance judgments are made at the **title-and-abstract stage** — the stage this tool works at. Each review's criteria come from its own published selection criteria, quoted verbatim in [`benchmarks/clef_tar_2019/criteria/`](benchmarks/clef_tar_2019/criteria).
 
+Jev, Claude Haiku 5.5 and Gemini Decision 1 side by side, with nothing tuned on the review being scored: **[screening leaderboard](https://eliot5566.github.io/paper-radar/try/leaderboard/)**. To add your model, see the bottom of that page.
+
 Four of them were never looked at while any of this was being built or fixed:
 
 | Held-out review | Records | Eligible | Recall | Work saved | Cost |

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Which LLM screens systematic-review records best? Recall and work saved on twelve Cochrane reviews, nothing tuned on the review being scored.">
+<title>Screening leaderboard · Paper Radar</title>
+<style>
+:root{--paper:#f6f5ef;--white:#fffefb;--ink:#172c24;--muted:#63716a;--green:#214e3b;--line:#dce2d7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}a{color:var(--green)}
+h1{font-size:34px;line-height:1.15;margin:8px 0 12px;letter-spacing:-.02em}h2{font-size:21px;margin:40px 0 8px}
+.lead{font-size:18px;color:var(--muted);max-width:760px}.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--muted);margin:0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:600}tbody tr:last-child td{border-bottom:0}
+td:nth-child(n+4){font-variant-numeric:tabular-nums}code{font-size:13px}
+ol,ul{padding-left:22px}li{margin:4px 0}.fine{color:var(--muted);font-size:14px}
+pre{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow"><a href="../">Paper Radar</a> · benchmark</p>
+<h1>Which model screens a systematic review best?</h1>
+<p class="lead">Recall of the studies Cochrane reviewers included, and how much reading each model saved, on 27,889 records from twelve CLEF TAR 2019 reviews. The threshold or stopping rule is always chosen on the other eleven reviews, so no number here was tuned on the review it scores.</p>
+
+<h2>Twelve reviews, leave one review out</h2>
+<p class="fine">Ranked by recall, then work saved (WSS). A team screening a new review can expect numbers like these, not the per-review optimum.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Model</th><th>How the reviewer stops</th><th>Recall (95% CI)</th><th>Work saved (WSS)</th><th>Reviews below 95%</th><th>Cost, 12 reviews</th></tr></thead><tbody><tr><td>1</td><td>Jev + Claude, scores averaged</td><td>ranked reading + stopping rule</td><td>98.5% (96.8–99.3)</td><td>55.2%</td><td>1</td><td>$2.09</td></tr><tr><td>2</td><td>Jev <code>jev-1.13.0</code></td><td><strong>ranked reading + stopping rule</strong></td><td><strong>98.0% (96.2–99.0)</strong></td><td><strong>69.1%</strong></td><td><strong>0</strong></td><td>$0.84</td></tr><tr><td>3</td><td>Claude <code>claude-haiku-5-5</code></td><td>ranked reading + stopping rule</td><td>97.8% (95.8–98.8)</td><td>49.2%</td><td>2</td><td>$1.25 (Batch)</td></tr><tr><td>4</td><td>Claude <code>claude-haiku-5-5</code></td><td>fixed threshold</td><td>94.3% (91.6–96.2)</td><td>58.2%</td><td>3</td><td>$1.25 (Batch)</td></tr><tr><td>5</td><td>Jev + Claude, scores averaged</td><td>fixed threshold</td><td>93.8% (91.1–95.8)</td><td>55.0%</td><td>3</td><td>$2.09</td></tr><tr><td>6</td><td>Jev <code>jev-1.13.0</code></td><td>fixed threshold</td><td>92.4% (89.4–94.6)</td><td>46.3%</td><td>3</td><td>$0.84</td></tr></tbody></table></div>
+
+<h2>Eight development reviews, three models</h2>
+<p class="fine">Gemini Decision 1 did not finish the four large held-out reviews on the free tier, so this smaller comparison includes it. Ranked by stopping-rule recall.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Model</th><th>Fixed threshold: recall / WSS</th><th>Stopping rule: recall / WSS</th><th>Cost, 8 reviews</th></tr></thead><tbody><tr><td>1</td><td>All three</td><td>94.6% / 60.9%</td><td>98.2% / 53.1%</td><td>$1.07</td></tr><tr><td>2</td><td>Jev + Claude</td><td>93.9% / 59.7%</td><td>98.2% / 51.2%</td><td>$0.59</td></tr><tr><td>3</td><td>Gemini Decision 1</td><td>93.9% / 58.5%</td><td>97.1% / 56.8%</td><td>$0.48 (list price; ran on the free tier)</td></tr><tr><td>4</td><td>Claude Haiku 5.5</td><td>93.9% / 59.7%</td><td>95.7% / 59.5%</td><td>$0.35 (Batch)</td></tr><tr><td>5</td><td>Jev</td><td>93.5% / 57.4%</td><td>95.0% / 55.7%</td><td>$0.24</td></tr></tbody></table></div>
+
+<h2>How to read it</h2>
+<ul>
+<li><strong>Recall</strong>: share of the studies the reviewers included that the model kept. Below 95% is usually not acceptable for a systematic review.</li>
+<li><strong>WSS</strong> (work saved over sampling): share of records a reviewer no longer has to read.</li>
+<li><strong>Fixed threshold</strong> keeps every record above one score. <strong>Ranked reading + stopping rule</strong> reads in score order and stops after a run of irrelevant records, which is what <code>paper-radar screen --progress</code> does.</li>
+<li>One run per model. Predictions made before each run, including the wrong ones, are in <a href="https://github.com/Eliot5566/paper-radar/blob/main/benchmarks/clef_tar_2019/PREREGISTRATION.md">PREREGISTRATION.md</a>.</li>
+</ul>
+
+<h2>Add a model</h2>
+<ol>
+<li>Score the records with your model (<code>--backend</code> is <code>openrouter</code>, <code>claude</code>, <code>gemini</code> or <code>typesafe</code>): <pre>python benchmarks/clef_tar_2019/run.py --backend openrouter --model YOUR-MODEL --criteria v2 --dump dumps/you/v2
+python benchmarks/clef_tar_2019/run.py --backend openrouter --model YOUR-MODEL --criteria holdout --dump dumps/you/holdout
+python benchmarks/clef_tar_2019/stopping.py dumps/you/v2 dumps/you/holdout --fit-on dumps/you/v2 --label you</pre></li>
+<li>Add the row to <a href="https://github.com/Eliot5566/paper-radar/blob/main/benchmarks/clef_tar_2019/results.stopping.md">results.stopping.md</a>, run <code>python scripts/build_leaderboard.py</code>, and open a pull request with the report the scripts wrote.</li>
+</ol>
+<p class="fine">Source: <a href="https://github.com/Eliot5566/paper-radar/blob/main/benchmarks/clef_tar_2019/results.stopping.md">results.stopping.md</a>, built by <code>scripts/build_leaderboard.py</code>. Dataset: <a href="https://github.com/CLEF-TAR/tar">CLEF eHealth Technology Assisted Reviews</a>.</p>
+</div>
+</body>
+</html>

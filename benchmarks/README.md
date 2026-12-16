@@ -5,6 +5,8 @@ trust them. This directory holds the code that produces those numbers.
 
 ## `clef_tar_2019/` — screening against real reviewers' decisions
 
+The model comparison is published as a [leaderboard](https://eliot5566.github.io/paper-radar/try/leaderboard/), built from `results.stopping.md` by `scripts/build_leaderboard.py`.
+
 Runs Paper Radar's screening mode over eight real Cochrane reviews and compares it with
 what the reviewers themselves decided at the title-and-abstract stage.
 
