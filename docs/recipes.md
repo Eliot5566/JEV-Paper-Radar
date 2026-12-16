@@ -1,12 +1,12 @@
 # Three ways to start with Paper Radar
 
-[Interactive starting point](https://eliot5566.github.io/JEV-Paper-Radar/try/)
-· [繁體中文](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh)
+[Interactive starting point](https://eliot5566.github.io/paper-radar/try/)
+· [繁體中文](https://eliot5566.github.io/paper-radar/try/?lang=zh)
 · [Install the Claude skill](claude-install.md)
 
 ## 1. Check the output before sharing your own material
 
-Start with the [saved real-paper test](https://eliot5566.github.io/JEV-Paper-Radar/try/real/)
+Start with the [saved real-paper test](https://eliot5566.github.io/paper-radar/try/real/)
 and [two-link trial guide](first-run.md). Its summaries are labelled and the
 metadata API failure/web-tool recovery is disclosed. The separate fictional
 demo below remains useful for an offline installation check.
@@ -72,7 +72,7 @@ it does not establish the truth or quality of a paper from full-text review.
 ## 3. Make it a continuing research habit
 
 If an existing topic fits, subscribe to a
-[public Jev feed](https://eliot5566.github.io/JEV-Paper-Radar/public/) without
+[public Jev feed](https://eliot5566.github.io/paper-radar/public/) without
 installing anything. Those feeds are not outputs from the uploaded Claude skill.
 
 For a personal daily radar, use the [Claude API example](https://github.com/Eliot5566/paper-radar-claude-example)
@@ -87,7 +87,7 @@ performance.
 
 ## 繁體中文：第一次使用的順序
 
-1. 到[公開試用頁](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh)先看成品。
+1. 到[公開試用頁](https://eliot5566.github.io/paper-radar/try/?lang=zh)先看成品。
 2. 上傳啟用 0.2.0 技能，可先跑虛構示範確認安裝。
 3. 直接描述興趣與日期範圍，或貼 arXiv／PubMed／DOI 連結；技能取得標題摘要再排序，不必先做 CSV。已有摘要也可直接貼上或附檔。
 4. 要求保留全部 ID 與未入選項目，匯出網頁、CSV、JSON、RSS；檢查理由和漏掉的相關論文。
@@ -97,8 +97,8 @@ performance.
 
 ## Useful first-run feedback
 
-Use the [setup form](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=setup-help.yml)
-for a problem, or [Discussions](https://github.com/Eliot5566/JEV-Paper-Radar/discussions/21)
+Use the [setup form](https://github.com/Eliot5566/paper-radar/issues/new?template=setup-help.yml)
+for a problem, or [Discussions](https://github.com/Eliot5566/paper-radar/discussions/21)
 for an experience report. Include the research field, local/Claude/Actions
 environment, version, first step attempted, expected result and what happened.
 Redact errors and configuration before sharing. A factual experience report

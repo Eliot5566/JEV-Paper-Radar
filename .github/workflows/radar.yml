@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 30
     env:
       # True only in the repo that publishes the public feeds; a fork is false everywhere.
-      IS_UPSTREAM: ${{ github.repository == 'Eliot5566/JEV-Paper-Radar' }}
+      IS_UPSTREAM: ${{ github.repository == 'Eliot5566/paper-radar' }}
       # Today's items are inside the dedupe window, so a second run on the same day
       # judges nothing and the page keeps the verdicts the old criteria produced.
       REJUDGE: ${{ github.event.inputs.rejudge }}
@@ -86,7 +86,7 @@ jobs:
       # would spend the forker's key on topics they did not choose, and overwrite the
       # landing page with a directory of someone else's feeds.
       - name: Public radars
-        if: github.repository == 'Eliot5566/JEV-Paper-Radar'
+        if: github.repository == 'Eliot5566/paper-radar'
         env:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -108,7 +108,7 @@ jobs:
       # Bluesky and/or Mastodon secrets. Each radar posts at most once a day per network;
       # data/public/**/posts.jsonl records what was sent, so a re-run never posts twice.
       - name: Post today's must-reads
-        if: github.repository == 'Eliot5566/JEV-Paper-Radar' && vars.POST_RADARS != ''
+        if: github.repository == 'Eliot5566/paper-radar' && vars.POST_RADARS != ''
         continue-on-error: true   # a social post must never block the radar
         env:
           POST_RADARS: ${{ vars.POST_RADARS }}
@@ -125,7 +125,7 @@ jobs:
           done
 
       - name: Build the feed directory
-        if: github.repository == 'Eliot5566/JEV-Paper-Radar'
+        if: github.repository == 'Eliot5566/paper-radar'
         continue-on-error: true
         run: |
           configs=$(ls radar.public.toml radars/*.toml 2>/dev/null) || true
@@ -138,7 +138,7 @@ jobs:
           fi
 
       - name: Include the getting-started showcase
-        if: github.repository == 'Eliot5566/JEV-Paper-Radar'
+        if: github.repository == 'Eliot5566/paper-radar'
         run: python -c "import shutil; shutil.copytree('showcase', 'site/try', dirs_exist_ok=True)"
 
       - name: Commit audit trail

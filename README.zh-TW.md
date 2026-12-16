@@ -4,7 +4,7 @@
 
 **arXiv 每個工作日約有 1,500 篇新論文。Paper Radar 告訴你該讀哪幾篇，以及為什麼。**
 
-[![GitHub stars](https://img.shields.io/github/stars/Eliot5566/JEV-Paper-Radar?style=social)](https://github.com/Eliot5566/JEV-Paper-Radar/stargazers) [![Latest release](https://img.shields.io/github/v/release/Eliot5566/JEV-Paper-Radar)](https://github.com/Eliot5566/JEV-Paper-Radar/releases) [![CI](https://github.com/Eliot5566/JEV-Paper-Radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Eliot5566/JEV-Paper-Radar/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Eliot5566/paper-radar?style=social)](https://github.com/Eliot5566/paper-radar/stargazers) [![Latest release](https://img.shields.io/github/v/release/Eliot5566/paper-radar)](https://github.com/Eliot5566/paper-radar/releases) [![CI](https://github.com/Eliot5566/paper-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Eliot5566/paper-radar/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 直接問你的 coding agent、訂閱免費的每日 feed，或用 GitHub Actions 跑自己的雷達。它讀 arXiv、bioRxiv、PubMed 和任何 RSS，依你用白話寫的每個興趣給每篇論文打分。
 
@@ -14,7 +14,7 @@
 
 ```sh
 codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp
-# 或：claude plugin marketplace add Eliot5566/JEV-Paper-Radar && claude plugin install paper-radar@paper-radar
+# 或：claude plugin marketplace add Eliot5566/paper-radar && claude plugin install paper-radar@paper-radar
 ```
 
 接著問「今天 LLM agents 有哪些必讀論文？」或「這五個連結裡，讀書會該報哪兩篇？」（[運作方式](docs/mcp.md)）
@@ -25,19 +25,21 @@ codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp
 
 <sub>真實執行結果：Jev 在 5 秒內讀完 50 篇當日 arXiv 新論文，花費 $0.002。沒有金鑰也可以用 <code>paper-radar demo</code> 看到同樣的頁面。</sub>
 
-**[每日 feed](https://eliot5566.github.io/JEV-Paper-Radar/public/)** · **[在瀏覽器試用](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh)** · **[跑自己的雷達](docs/claude-quickstart.zh-TW.md)** · [English](README.md)
+**[每日 feed](https://eliot5566.github.io/paper-radar/public/)** · **[在瀏覽器試用](https://eliot5566.github.io/paper-radar/try/?lang=zh)** · **[跑自己的雷達](docs/claude-quickstart.zh-TW.md)** · [English](README.md)
 
 </div>
+
+> **已更名：** 本專案原名 `JEV-Paper-Radar`。舊的 RSS 網址在改名後失效，請改訂閱 [eliot5566.github.io/paper-radar/public/](https://eliot5566.github.io/paper-radar/public/)。
 
 | 我想要… | 從這裡開始 | 需要什麼 |
 |---|---|---|
 | 直接問 coding agent 該讀什麼 | [Codex、Claude Code 等的 MCP server 與 plugin](docs/mcp.md) | uv 或 pip；不需金鑰 |
-| 直接訂閱現成的每日雷達 | [七個公開雷達與 RSS](https://eliot5566.github.io/JEV-Paper-Radar/public/) | 什麼都不用 |
+| 直接訂閱現成的每日雷達 | [七個公開雷達與 RSS](https://eliot5566.github.io/paper-radar/public/) | 什麼都不用 |
 | 每天產生自己的頁面與 RSS | [Claude API 入門教學](docs/claude-quickstart.zh-TW.md) · [English guide](docs/claude-quickstart.md) · [可 Fork 範例](https://github.com/Eliot5566/paper-radar-claude-example) | 一個 fork 加一把 API 金鑰（Claude、Gemini、Jev 或 OpenRouter） |
-| 在 Claude 對話裡排序論文 | [技能 ZIP 0.2.0](https://github.com/Eliot5566/JEV-Paper-Radar/releases/download/claude-skill-v0.2.0/paper-radar-claude-v0.2.0.zip) · [安裝教學](docs/claude-install.md#繁體中文) · [用兩個真實連結試一次](docs/first-run.md#繁體中文) | Claude 方案；不需 pip、CSV 或額外模型 API 金鑰 |
-| 安裝前先看成品 | [瀏覽器範例](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh) · [English](https://eliot5566.github.io/JEV-Paper-Radar/try/) · [真實論文實測](https://eliot5566.github.io/JEV-Paper-Radar/try/real/) | 什麼都不用 |
+| 在 Claude 對話裡排序論文 | [技能 ZIP 0.2.0](https://github.com/Eliot5566/paper-radar/releases/download/claude-skill-v0.2.0/paper-radar-claude-v0.2.0.zip) · [安裝教學](docs/claude-install.md#繁體中文) · [用兩個真實連結試一次](docs/first-run.md#繁體中文) | Claude 方案；不需 pip、CSV 或額外模型 API 金鑰 |
+| 安裝前先看成品 | [瀏覽器範例](https://eliot5566.github.io/paper-radar/try/?lang=zh) · [English](https://eliot5566.github.io/paper-radar/try/) · [真實論文實測](https://eliot5566.github.io/paper-radar/try/real/) | 什麼都不用 |
 
-<sub>技能在允許連線或有 Claude 網頁工具時取得公開標題與摘要，仍使用對話額度。Claude 分數是自述的未校準數字，[初步觀察與限制](docs/claude-calibration.md)在此。試用過了嗎？歡迎[回報首次使用經驗](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=first-run.yml)，成功與卡住都歡迎。</sub>
+<sub>技能在允許連線或有 Claude 網頁工具時取得公開標題與摘要，仍使用對話額度。Claude 分數是自述的未校準數字，[初步觀察與限制](docs/claude-calibration.md)在此。試用過了嗎？歡迎[回報首次使用經驗](https://github.com/Eliot5566/paper-radar/issues/new?template=first-run.yml)，成功與卡住都歡迎。</sub>
 
 ---
 
@@ -50,7 +52,7 @@ Paper Radar 的做法：每一篇新論文都依照你用白話寫的興趣逐�
 ## 先看一眼再決定要不要裝
 
 這裡每個工作日都會自動更新一份公開雷達，不需要金鑰就能看到真實輸出：
-**https://eliot5566.github.io/JEV-Paper-Radar/public/** （[RSS](https://eliot5566.github.io/JEV-Paper-Radar/public/feed.xml)）
+**https://eliot5566.github.io/paper-radar/public/** （[RSS](https://eliot5566.github.io/paper-radar/public/feed.xml)）
 
 它用的是刻意放寬的通用 AI 設定（`radar.public.toml`）。你自己的會窄得多，也有用得多。
 
@@ -85,7 +87,7 @@ Paper Radar 的做法：每一篇新論文都依照你用白話寫的興趣逐�
 
 建議從 [Claude 入門教學](docs/claude-quickstart.zh-TW.md)開始：離線示範、每次 20 篇的入門設定、API 金鑰、使用量檢查與個人標註驗證。也可安裝選用的 [Claude Code 技能](skills/paper-radar/SKILL.md)，或使用[完整自動發布範例](https://github.com/Eliot5566/paper-radar-claude-example)。
 
-真實判斷需要 `ANTHROPIC_API_KEY`，API 另行計費，不包含在 Claude 聊天訂閱裡。Claude 自述分數不是校準過的機率；本專案的 Jev benchmark 不能直接套用。遇到問題可[回報設定問題](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=setup-help.yml)，或到[討論區分享使用經驗](https://github.com/Eliot5566/JEV-Paper-Radar/discussions)。
+真實判斷需要 `ANTHROPIC_API_KEY`，API 另行計費，不包含在 Claude 聊天訂閱裡。Claude 自述分數不是校準過的機率；本專案的 Jev benchmark 不能直接套用。遇到問題可[回報設定問題](https://github.com/Eliot5566/paper-radar/issues/new?template=setup-help.yml)，或到[討論區分享使用經驗](https://github.com/Eliot5566/paper-radar/discussions)。
 
 ### 使用 Gemini Decision 1
 

@@ -2,8 +2,8 @@
 
 [繁體中文](#繁體中文) · [API automation guide](claude-quickstart.md)
 
-**[Preview examples before installing](https://eliot5566.github.io/JEV-Paper-Radar/try/)**
-· [繁體中文試用入口](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh)
+**[Preview examples before installing](https://eliot5566.github.io/paper-radar/try/)**
+· [繁體中文試用入口](https://eliot5566.github.io/paper-radar/try/?lang=zh)
 · [Try two real links](first-run.md)
 · [Three practical starting workflows](recipes.md)
 
@@ -17,7 +17,7 @@ conversation usage still applies. CSV preparation is optional.
 ## Download and enable
 
 Download **paper-radar-claude-v0.2.0.zip** from the
-[Claude skill release](https://github.com/Eliot5566/JEV-Paper-Radar/releases/tag/claude-skill-v0.2.0).
+[Claude skill release](https://github.com/Eliot5566/paper-radar/releases/tag/claude-skill-v0.2.0).
 Upload that ZIP as-is; the full repository source ZIP has a different structure.
 
 In Claude, open **Customize → Skills → + → Upload Skill** (some layouts show
@@ -129,7 +129,7 @@ files and bytecode are excluded. CI also retains the ZIP as a workflow artifact.
 
 ## 繁體中文
 
-1. 從[技能版本頁](https://github.com/Eliot5566/JEV-Paper-Radar/releases/tag/claude-skill-v0.2.0)
+1. 從[技能版本頁](https://github.com/Eliot5566/paper-radar/releases/tag/claude-skill-v0.2.0)
    下載 `paper-radar-claude-v0.2.0.zip`，不要使用整份專案的 Source code ZIP。
 2. Claude「自訂 → Skills → 新增 → 上傳 Skill」，上傳完整 ZIP，啟用 `paper-radar`。
    若找不到功能，確認已開啟程式執行／檔案建立，或詢問組織管理員。

@@ -2,8 +2,9 @@
 
 ## Unreleased (0.3.0)
 
+- **Renamed** from `JEV-Paper-Radar` to `paper-radar`. GitHub forwards the old repository URL, but GitHub Pages does not: the public pages and RSS feeds moved from `eliot5566.github.io/JEV-Paper-Radar/…` to `eliot5566.github.io/paper-radar/…`. Re-subscribe with the new feed URL. Every link, workflow check and test in the repository now uses the new name.
 - MCP server: `paper-radar mcp` serves six tools over stdio to Codex, Claude Code or any MCP client: `list_radars`, `radar_today` (today's picks from a public radar), `search_papers`, `get_papers`, `my_radar` and `label_paper`. Standard library only, no model API calls, no key. See [docs/mcp.md](docs/mcp.md).
-- Claude Code plugin: `claude plugin marketplace add Eliot5566/JEV-Paper-Radar`, then `claude plugin install paper-radar@paper-radar`, installs the server and a `paper-radar-today` skill. The same skill folder works in Codex under `~/.agents/skills/`.
+- Claude Code plugin: `claude plugin marketplace add Eliot5566/paper-radar`, then `claude plugin install paper-radar@paper-radar`, installs the server and a `paper-radar-today` skill. The same skill folder works in Codex under `~/.agents/skills/`.
 - The public-metadata retriever is now also packaged as `paper_radar.retrieve`; the skill's `scripts/retrieve.py` stays a standalone copy, and a test keeps the two identical.
 - Screening: `paper-radar screen --progress` for reading in ranked order. Label as you read; it lists the next records and says when a dry run of max(100, 3% of the ranked records) irrelevant records makes it safe to stop. Records without an abstract are listed apart and never counted by the rule. On the twelve CLEF TAR reviews, with the rule chosen on the other eleven each time, Jev found 98.0% of eligible studies and saved 69% of the reading, against 92.4% / 46% for a fixed threshold.
 - Benchmark: `stopping.py` (stopping rules vs a fixed threshold, chosen leaving one review out) and `ensemble.py` (average several models' dumps). Jev, Claude Haiku 5.5 and both together compared on the same 27,889 records, and Gemini Decision 1 on the eight development reviews it finished, in `results.stopping.md`. Reports now print the exact command that reproduces them, backend and model included.
@@ -75,7 +76,7 @@
   apply to Claude.
 - GitHub Action (A7): new `action.yml` at the repo root — any repo with
   a `radar.toml` can run Paper Radar with
-  `uses: Eliot5566/JEV-Paper-Radar@main` (pin a release tag once one is
+  `uses: Eliot5566/paper-radar@main` (pin a release tag once one is
   cut; `@v0.1.1` predates this file). Keys go in as secrets and are
   never printed.
 - Screening story (A8): new `docs/screening.md` for systematic-review

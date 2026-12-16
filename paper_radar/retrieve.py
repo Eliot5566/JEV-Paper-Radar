@@ -91,7 +91,7 @@ class Client:
         self.requests.append(entry)
         try:
             request = urllib.request.Request(url, headers={
-                "User-Agent": "paper-radar-skill/0.2.0 (+https://github.com/Eliot5566/JEV-Paper-Radar)",
+                "User-Agent": "paper-radar-skill/0.2.0 (+https://github.com/Eliot5566/paper-radar)",
                 "Accept": "application/atom+xml, application/xml, application/json"})
             with self.opener.open(request, timeout=30) as response:
                 if not allowed_endpoint(response.geturl()):

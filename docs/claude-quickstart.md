@@ -16,7 +16,7 @@ The code is MIT licensed, Python 3.11+, with no runtime dependencies.
 | Goal | Start here | What is needed |
 |---|---|---|
 | See the output | Offline demo below | Python; no API key |
-| Read an existing feed | [Public radars](https://eliot5566.github.io/JEV-Paper-Radar/public/) | Browser or RSS reader; these feeds use Jev |
+| Read an existing feed | [Public radars](https://eliot5566.github.io/paper-radar/public/) | Browser or RSS reader; these feeds use Jev |
 | Run Claude on personal interests | Small local run below | Anthropic API access, billed separately |
 | Publish automatically | [Claude example repository](https://github.com/Eliot5566/paper-radar-claude-example) | GitHub repository, API secret and Pages |
 | Ask Claude Code to help | Optional skill below | Claude Code plus the same API requirements for live judging |
@@ -140,8 +140,8 @@ add the repository secret, enable Pages, and use a limit of `20` for the first
 manual run. The example runs at 06:00 UTC on weekdays; GitHub schedules can be
 delayed and source feeds have their own update schedules.
 
-[Ask for setup help](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=setup-help.yml)
-or [share an experience](https://github.com/Eliot5566/JEV-Paper-Radar/discussions).
+[Ask for setup help](https://github.com/Eliot5566/paper-radar/issues/new?template=setup-help.yml)
+or [share an experience](https://github.com/Eliot5566/paper-radar/discussions).
 Useful feedback includes the research field, package version, backend/model,
 first-run outcome and a redacted error if needed. Share a small configuration
 only if its contents can be public. Do not include API keys, full environment

@@ -295,7 +295,7 @@ opinion = "An argument, prediction, or personal take"
 [output]
 site_dir = "site/public/signal"
 data_dir = "data/public/signal"
-site_url = "https://eliot5566.github.io/JEV-Paper-Radar/public/signal/"
+site_url = "https://eliot5566.github.io/paper-radar/public/signal/"
 feed_days = 14
 near_misses = 10            # worth watching on a new radar: these are what the
                             # thresholds are about to let through or keep out
