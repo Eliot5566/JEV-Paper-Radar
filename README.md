@@ -2,28 +2,41 @@
 
 # ◎ Paper Radar
 
-**Turn your research interests into a shorter paper list, with a reason for every pick.**
+**About 1,500 new papers reach arXiv every weekday. Paper Radar tells you which few to read, and why.**
 
 [![GitHub stars](https://img.shields.io/github/stars/Eliot5566/JEV-Paper-Radar?style=social)](https://github.com/Eliot5566/JEV-Paper-Radar/stargazers) [![Latest release](https://img.shields.io/github/v/release/Eliot5566/JEV-Paper-Radar)](https://github.com/Eliot5566/JEV-Paper-Radar/releases) [![CI](https://github.com/Eliot5566/JEV-Paper-Radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Eliot5566/JEV-Paper-Radar/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Write what you care about in plain English. Paper Radar reads every new paper from arXiv, bioRxiv, PubMed or any RSS feed, scores each one against each interest, and gives you a daily page and RSS feed of the ones worth reading.
+Ask your coding agent, subscribe to a free daily feed, or run your own radar on GitHub Actions. It reads arXiv, bioRxiv, PubMed and any RSS feed, and gives every pick a score per interest you wrote in plain English.
+
+</div>
+
+**Ask from Codex or Claude Code**, no key needed:
+
+```sh
+codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp
+# or: claude plugin marketplace add Eliot5566/JEV-Paper-Radar && claude plugin install paper-radar@paper-radar
+```
+
+Then ask *"What are today's must-read papers on LLM agents?"* or *"Which of these five links should my reading group present?"* ([how it works](docs/mcp.md))
+
+<div align="center">
 
 <img src="docs/demo.png" width="720" alt="Paper Radar daily page: 50 papers read, 12 shortlisted, 4 must-read">
 
-<sub>A real run: 50 new arXiv papers judged by Jev in 5 seconds for $0.002. No key? <code>paper-radar demo</code> shows the same page offline.</sub>
+<sub>A real daily page: 50 new arXiv papers judged by Jev in 5 seconds for $0.002. No key? <code>paper-radar demo</code> shows the same page offline.</sub>
 
-**[Try it in your browser](https://eliot5566.github.io/JEV-Paper-Radar/try/)** · **[Ask it from Codex or Claude Code](docs/mcp.md)** · **[Use it inside Claude](docs/claude-install.md)** · **[Run it daily on GitHub Actions](#quick-start-5-minutes-no-server)** · [繁體中文](README.zh-TW.md)
+**[Daily feeds](https://eliot5566.github.io/JEV-Paper-Radar/public/)** · **[Try it in your browser](https://eliot5566.github.io/JEV-Paper-Radar/try/)** · **[Run your own radar](#quick-start-5-minutes-no-server)** · [繁體中文](README.zh-TW.md)
 
 </div>
 
 | I want to… | Start here | What it needs |
 |---|---|---|
+| Ask my coding agent what to read | [MCP server and plugin for Codex, Claude Code and others](docs/mcp.md) | uv or pip; no key |
 | Read a ready-made daily feed | [Seven public radars + RSS](#subscribe-to-one-before-you-set-anything-up) | Nothing |
-| See the output before installing | [Browser examples](https://eliot5566.github.io/JEV-Paper-Radar/try/) · [繁體中文](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh) · [Saved real-paper test](https://eliot5566.github.io/JEV-Paper-Radar/try/real/) | Nothing |
-| Ask my coding agent what to read today | [MCP server for Codex, Claude Code and others](docs/mcp.md) · `codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp` | uv or pip; no key |
+| Get my own daily page and RSS | [Quick start](#quick-start-5-minutes-no-server) · [Claude API quickstart](docs/claude-quickstart.md) ([繁體中文](docs/claude-quickstart.zh-TW.md)) · [Fork-ready example](https://github.com/Eliot5566/paper-radar-claude-example) | A fork and one API key (Claude, Gemini, Jev or OpenRouter) |
 | Rank papers inside a Claude chat | [Skill ZIP 0.2.0](https://github.com/Eliot5566/JEV-Paper-Radar/releases/download/claude-skill-v0.2.0/paper-radar-claude-v0.2.0.zip) · [Install guide](docs/claude-install.md) · [Try two real links](docs/first-run.md) | A Claude plan; no pip, CSV or separate model API key |
-| Get my own daily page and RSS | [Quick start (Jev)](#quick-start-5-minutes-no-server) · [Claude API quickstart](docs/claude-quickstart.md) ([繁體中文](docs/claude-quickstart.zh-TW.md)) · [Fork-ready example](https://github.com/Eliot5566/paper-radar-claude-example) | A fork and one API key (Jev, OpenRouter, Claude or Gemini) |
 | Screen records for a systematic review | [Screening mode](#screening-mode-for-systematic-reviews) · [Benchmark](#measured-against-real-reviewers-decisions) | Your exported records and a labelled pilot sample |
+| See the output before installing | [Browser examples](https://eliot5566.github.io/JEV-Paper-Radar/try/) · [繁體中文](https://eliot5566.github.io/JEV-Paper-Radar/try/?lang=zh) · [Saved real-paper test](https://eliot5566.github.io/JEV-Paper-Radar/try/real/) | Nothing |
 
 <sub>The Claude skill retrieves public titles and abstracts when network access or Claude's web tools allow it, and normal plan usage applies. Claude scores are self-reported; see the [first-look limitations](docs/claude-calibration.md). Tried it? [Share first-run feedback](https://github.com/Eliot5566/JEV-Paper-Radar/issues/new?template=first-run.yml): successes and blockers are both welcome.</sub>
 
@@ -31,7 +44,7 @@ Write what you care about in plain English. Paper Radar reads every new paper fr
 
 arXiv now receives more than 30,000 papers a month ([32,040 in June 2026](https://blog.arxiv.org/2026/07/09/arxiv-now-hosts-over-3-million-articles/)), about 1,500 per weekday announcement. Nobody reads the listing any more. Keyword alerts miss papers that use different words, embedding recommenders quietly drop whatever does not look like your past reading, and running a chat LLM over the whole firehose every day is slow and costs real money.
 
-The Jev automated workflow described below uses numeric judgement rather than generated summaries. It asks [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) — TypeSafe's System One model — one yes/no question per interest and gets a probability back: *introduces an agent benchmark, 0.97*. Your repo's code decides what that means.
+The daily workflow described below uses numeric judgement rather than generated summaries. It asks a model one yes/no question per interest and gets a probability back: *introduces an agent benchmark, 0.97*. Your repo's code decides what that means. Decision models such as TypeSafe's [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) and Google's Gemini Decision 1 return that probability directly; Claude and any OpenRouter model work too, with thresholds you check on your own labels.
 
 Judgement instead of prose is what makes the arithmetic work. There is nothing to parse and no invented labels, and one judgement costs a fraction of a generated sentence — cheap enough to read *all* 1,500 papers rather than a pre-filtered handful, which is where keyword alerts and embedding recommenders lose the paper you actually wanted.
 
