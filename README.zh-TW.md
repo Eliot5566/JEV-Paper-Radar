@@ -19,6 +19,10 @@ codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp
 
 接著問「今天 LLM agents 有哪些必讀論文？」或「這五個連結裡，讀書會該報哪兩篇？」（[運作方式](docs/mcp.md)）
 
+<img src="docs/demo-agent.gif" width="720" alt="A coding agent asks Paper Radar for today's must-read papers on LLM agents">
+
+<sub>2026-12-16 公開 Agents 雷達的真實精選，即 `radar_today` 工具回傳的內容。由 `scripts/make_demo_gif.py` 產生。</sub>
+
 <div align="center">
 
 <img src="docs/demo.png" width="720" alt="Paper Radar 每日頁面">

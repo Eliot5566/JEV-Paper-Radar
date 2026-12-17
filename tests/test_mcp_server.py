@@ -165,3 +165,14 @@ def test_claude_code_plugin_and_skill_are_wired_to_this_server():
     assert front and front.group(1) == "paper-radar-today" and len(front.group(2)) <= 1024
     for tool in m.HANDLERS:
         assert f"`{tool}`" in skill
+
+
+def test_registry_listing_matches_the_package():
+    from paper_radar import __version__
+
+    listing = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
+    package = listing["packages"][0]
+    assert listing["version"] == package["version"] == __version__
+    assert package["identifier"] == "paper-radar" and package["transport"]["type"] == "stdio"
+    # The registry verifies PyPI ownership by finding this line in the package description.
+    assert f"mcp-name: {listing['name']}" in (ROOT / "README.md").read_text(encoding="utf-8")
