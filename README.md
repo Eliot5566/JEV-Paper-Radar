@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.Eliot5566/paper-radar -->
 <div align="center">
 
 # ◎ Paper Radar
@@ -18,6 +19,10 @@ codex mcp add paper-radar -- uvx --from paper-radar paper-radar mcp
 ```
 
 Then ask *"What are today's must-read papers on LLM agents?"* or *"Which of these five links should my reading group present?"* ([how it works](docs/mcp.md))
+
+<img src="docs/demo-agent.gif" width="720" alt="A coding agent asks Paper Radar for today's must-read papers on LLM agents">
+
+<sub>Real picks from the public Agents radar on 2026-12-16, as the `radar_today` tool returns them. Rebuilt by `scripts/make_demo_gif.py`.</sub>
 
 <div align="center">
 

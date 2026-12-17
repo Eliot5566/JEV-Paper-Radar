@@ -1,0 +1,18 @@
+# Smithery configuration: https://smithery.ai/docs/config/smithery.yaml
+# A local stdio server installed from PyPI. Nothing to configure: no tool needs a key.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      publicBase:
+        type: string
+        description: Base URL of the public radars (only for a fork that publishes its own).
+        default: https://eliot5566.github.io/paper-radar/public
+  commandFunction: |-
+    (config) => ({
+      command: 'uvx',
+      args: ['--from', 'paper-radar', 'paper-radar', 'mcp'],
+      env: { PAPER_RADAR_PUBLIC_BASE: config.publicBase || 'https://eliot5566.github.io/paper-radar/public' }
+    })
+  exampleConfig: {}

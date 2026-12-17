@@ -21,6 +21,8 @@
 
 - Screening leaderboard: `showcase/leaderboard/` (published at `/try/leaderboard/`) ranks Jev, Claude, Gemini and their averages on the CLEF TAR reviews, built from `results.stopping.md` by `scripts/build_leaderboard.py`; a test fails when the page is stale.
 
+- Launch prep: `docs/demo-agent.gif` (real Agents radar picks, drawn by `scripts/make_demo_gif.py`), MCP registry `server.json` and `smithery.yaml` (not submitted yet), and `docs/launch.md`.
+
 ## 0.2.0 — 2026-11-13
 
 - Reject out-of-range, non-finite and boolean numeric answers before ranking or screening.
