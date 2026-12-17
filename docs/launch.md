@@ -15,7 +15,7 @@ Before launch week:
 
 - [ ] Push the `v0.3.0` tag so PyPI has `paper-radar mcp`; check `uvx --from paper-radar paper-radar --version` prints 0.3.0
 - [ ] Install from scratch in Codex and in Claude Code with the commands in [mcp.md](mcp.md); ask the four example questions
-- [ ] Publish the MCP registry entry ([server.json](../server.json)) with `mcp-publisher login github` then `mcp-publisher publish`; needs the 0.3.0 PyPI release, whose description carries the `mcp-name` line
+- [ ] Publish the MCP registry entry ([server.json](../server.json)): [publish-mcp.yml](../.github/workflows/publish-mcp.yml) does it on every `v*` tag via GitHub OIDC (no login), after the PyPI release whose description carries the `mcp-name` line. Run it by hand from the Actions tab for the first listing
 - [ ] Submit to Smithery ([smithery.yaml](../smithery.yaml)) and the Glama directory
 - [ ] Decide on awesome-list submissions (deferred in [next-steps.md](next-steps.md)): awesome-mcp-servers, awesome-claude-code, Codex skill lists
 - [ ] Check that the Bluesky account has posted daily for at least a week
